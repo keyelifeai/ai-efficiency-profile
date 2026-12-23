@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none';" />
+  <meta property="og:title" content="2026 AI 年度效率档案" />
+  <meta property="og:description" content="纯本地离线单页：选完 4 组年度 AI 使用习惯，3 秒生成五维雷达图、年度称号与 1080×1440 高清存档海报（零后端、零追踪、不上传数据）。" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" href="./icon.png" />
+  <title>2026 AI 年度效率档案</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div class="badge">2026 年度存档 · 本地离线版</div>
+      <h1>AI 年度效率档案</h1>
+      <p class="subtitle">选完今年常用的 AI 能力与使用习惯，3 秒生成专属五维雷达档案卡与 2027 行动建议。</p>
+    </header>
+
+    <section id="form-panel" class="card">
+      <div class="field">
+        <label for="nickname">档案昵称（选填）</label>
+        <input id="nickname" type="text" maxlength="14" placeholder="例如：爱做复盘的林同学" />
+      </div>
+
+      <div class="field">
+        <div class="label-row">
+          <label>2026 常用 AI 能力（可多选）</label>
+          <span id="tool-count" class="hint">已选 3 项</span>
+        </div>
+        <div id="tools-grid" class="chip-grid"></div>
+      </div>
+
+      <div class="field">
+        <label>2026 AI 年度使用投入</label>
+        <div id="spend-grid" class="option-grid two-col"></div>
+      </div>
+
+      <div class="field">
+        <label>主要使用场景</label>
+        <div id="scene-grid" class="option-grid"></div>
+      </div>
+
+      <div class="field">
+        <label>2026 难忘使用瞬间</label>
+        <div id="moment-grid" class="option-grid one-col"></div>
+      </div>
+
+      <button id="generate-btn" type="button" class="btn-primary">生成我的年度档案</button>
+      <p class="privacy-note">纯本地离线计算，不上传任何数据，不调用外部接口。</p>
+    </section>
+
+    <section id="result-panel" class="hidden">
+      <div class="result-card card">
+        <div class="result-top">
+          <div>
+            <div id="res-nick" class="res-nick">效率探索者</div>
+            <div id="res-archetype" class="res-archetype">AI 协作者</div>
+          </div>
+          <div class="score-box">
+            <div class="score-label">综合效率分</div>
+            <div id="res-score" class="score-num">8,420</div>
+          </div>
+        </div>
+
+        <div id="res-beat" class="beat-line">超过同期 82% 的效率用户</div>
+
+        <div class="radar-wrap">
+          <svg id="radar-svg" viewBox="0 0 320 280" width="100%" height="260" aria-label="五维效率雷达图"></svg>
+        </div>
+
+        <div id="stat-bars" class="stat-bars"></div>
+
+        <div class="buff-section">
+          <div class="buff-title">2026 年度特点标签</div>
+          <div id="buff-list" class="buff-list"></div>
+        </div>
+
+        <div class="advice-box">
+          <div class="advice-label">2027 年度行动建议</div>
+          <div id="res-advice" class="advice-text"></div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="reroll-btn" type="button" class="btn-secondary">换一组标签</button>
+        <button id="poster-btn" type="button" class="btn-primary">生成 3:4 存档海报</button>
+      </div>
+      <button id="edit-btn" type="button" class="btn-ghost">返回修改选项</button>
+
+      <div id="poster-area" class="poster-area card hidden">
+        <div class="poster-tip">点击下方按钮直接下载 1080×1440 高清 PNG 海报（手机端也可长按上方图片保存），或复制结果文案去 X 晒分。</div>
+        <img id="poster-img" alt="2026 AI 年度效率档案海报" />
+        <div class="poster-actions">
+          <button id="save-album-btn" type="button" class="btn-primary">下载 1080×1440 高清 PNG 海报</button>
+          <button id="post-note-btn" type="button" class="btn-secondary">复制结果文案去 X 晒分</button>
+        </div>
+        <p id="action-status" class="action-status hidden"></p>
+      </div>
+
+      <p class="footer-sign">2026 年度 AI 效率档案 · 本地离线生成</p>
+    </section>
+
+    <canvas id="poster-canvas" width="1080" height="1440" class="hidden"></canvas>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
