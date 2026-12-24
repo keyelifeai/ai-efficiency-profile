@@ -480,8 +480,8 @@
 
     ctx.textAlign = "left";
     ctx.fillStyle = "#38bdf8";
-    ctx.font = "bold 30px -apple-system, PingFang SC, sans-serif";
-    ctx.fillText("趣味自测分 · 不代表真实用户排名", 92, 398);
+    ctx.font = "bold 24px -apple-system, PingFang SC, sans-serif";
+    ctx.fillText("趣味自测分 · 不代表真实用户排名", 92, 386);
 
     var cx = 540;
     var cy = 668;
