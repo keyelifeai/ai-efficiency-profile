@@ -345,7 +345,7 @@
     document.getElementById("res-nick").textContent = res.nick + " · 常用 " + res.toolCount + " 项能力";
     document.getElementById("res-archetype").textContent = res.archetype.name;
     document.getElementById("res-score").textContent = formatNumber(res.score);
-    document.getElementById("res-beat").textContent = "超过同期 " + res.beat + "% 的效率用户 · " + res.archetype.desc;
+    document.getElementById("res-beat").textContent = "趣味自测分 · 不代表真实用户排名 · " + res.archetype.desc;
     document.getElementById("res-advice").textContent = res.advice;
 
     renderRadarSvg(res.stats);
@@ -481,7 +481,7 @@
     ctx.textAlign = "left";
     ctx.fillStyle = "#38bdf8";
     ctx.font = "bold 30px -apple-system, PingFang SC, sans-serif";
-    ctx.fillText("超过同期 " + res.beat + "% 的效率用户", 92, 398);
+    ctx.fillText("趣味自测分 · 不代表真实用户排名", 92, 398);
 
     var cx = 540;
     var cy = 668;
@@ -660,7 +660,7 @@
       return;
     }
     var topBuff = state.lastResult.buffs && state.lastResult.buffs[2] ? state.lastResult.buffs[2].text : "";
-    var shareText = "刚测完我的 2026 AI 年度效率档案：称号「" + state.lastResult.archetype.name + "」，综合效率分 " + formatNumber(state.lastResult.score) + "（超过同期 " + state.lastResult.beat + "% 用户），年度特点「" + topBuff + "」——纯本地离线 3 秒生成，免费免登录试玩：https://keyelifeai.github.io/ai-efficiency-profile/";
+    var shareText = "刚测完我的 2026 AI 年度效率档案：称号「" + state.lastResult.archetype.name + "」，综合效率分 " + formatNumber(state.lastResult.score) + "（趣味自测分，不代表真实用户排名），年度特点「" + topBuff + "」——纯本地离线 3 秒生成，免费免登录试玩：https://keyelifeai.github.io/ai-efficiency-profile/";
     if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
       navigator.clipboard.writeText(shareText).then(
         function () {
